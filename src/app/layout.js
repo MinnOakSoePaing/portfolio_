@@ -5,7 +5,12 @@ import {
   Noto_Sans_Myanmar,
 } from "next/font/google";
 
+import { cookies } from "next/headers";
+import Providers from "@/providers/Providers";
+
 import "./globals.css";
+
+export const instant = false;
 
 const montserrat = Montserrat({
   variable: "--font-montserrat",
@@ -34,9 +39,17 @@ export const metadata = {
     "Creative developer exploring the intersection of design, technology and human experience.",
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const cookieStore = await cookies();
+
+  const savedLanguage =
+    cookieStore.get("portfolio-language")?.value;
+
+  const initialLanguage =
+    savedLanguage === "my" ? "my" : "en";
+
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang={initialLanguage} suppressHydrationWarning>
       <body
         className={`
           ${montserrat.variable}
@@ -45,7 +58,9 @@ export default function RootLayout({ children }) {
           antialiased
         `}
       >
-        {children}
+        <Providers initialLanguage={initialLanguage}>
+          {children}
+        </Providers>
       </body>
     </html>
   );

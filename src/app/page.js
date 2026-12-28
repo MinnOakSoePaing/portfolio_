@@ -1,62 +1,76 @@
 
+"use client";
+
 import { ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence } from "motion/react";
+
+import ThemeToggle from "@/components/ui/ThemeToggle";
+import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import { useLanguage } from "@/providers/LanguageProvider";
 
 export default function Home() {
+  const { language, t } = useLanguage();
+
   return (
     <main className="min-h-svh bg-background text-foreground">
-      <section className="section-container flex min-h-svh flex-col justify-center py-20">
+      <header className="section-container flex flex-wrap items-center justify-between gap-4 py-6">
+        <span className="text-sm font-bold tracking-widest">
+          JUSTIN.
+        </span>
 
-        <p className="mb-8 text-xs font-semibold uppercase tracking-[0.25em] text-muted">
-          Design & Development — Portfolio
-        </p>
-
-        <h1 className="font-display text-[clamp(4rem,10vw,9rem)] font-medium leading-[0.85] tracking-tight">
-          Beyond
-          <br />
-          <span className="italic">the code.</span>
-        </h1>
-
-        <div className="mt-10 max-w-md">
-          <h2 className="font-semibold">
-            Minn Oak Soe Paing
-          </h2>
-
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            Creative developer exploring the intersection
-            of design, technology and human experience.
-          </p>
+        <div className="flex items-center gap-3">
+          <LanguageSwitcher />
+          <ThemeToggle />
         </div>
+      </header>
 
-        <div className="mt-8">
-          <button className="glass inline-flex items-center gap-3 rounded-full px-6 py-4 text-sm transition-transform hover:scale-105">
-            Explore my work
-            <ArrowUpRight size={16} />
-          </button>
-        </div>
+      <section className="section-container flex  flex-col justify-center pt-12 py-16">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={language}
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.3 }}
+          >
+            <p className="mb-8 text-xs font-semibold uppercase tracking-widest text-muted">
+              {t.hero.eyebrow}
+            </p>
 
-        {/* Color palette test */}
-        <div className="mt-12 grid max-w-md grid-cols-3 gap-3 sm:grid-cols-6">
-          {[
-            "#E9E4CF",
-            "#CAD8C5",
-            "#C3AF83",
-            "#7E8F6A",
-            "#607742",
-            "#3E4D2A",
-          ].map((color) => (
-            <div
-              key={color}
-              className="aspect-square rounded-xl border border-border"
-              style={{ backgroundColor: color }}
-            />
-          ))}
-        </div>
+            <h1
+              className={`font-display font-medium ${
+                language === "my"
+                  ? "text-[clamp(2rem,6vw,5rem)] leading-relaxed"
+                  : "text-[clamp(3.5rem,10vw,9rem)] leading-[0.85] tracking-tight"
+              }`}
+            >
+              {t.hero.titleFirst}
+              <br />
+              <span className={language === "en" ? "italic" : ""}>
+                {t.hero.titleSecond}
+              </span>
+            </h1>
 
-        {/* Myanmar font test */}
-        <p lang="my" className="mt-8 font-mm text-lg">
-          မင်္ဂလာပါ။ ကျွန်တော့်ရဲ့ Portfolio မှ ကြိုဆိုပါတယ်။
-        </p>
+            <div className="mt-10 max-w-md">
+              <h2 className="font-semibold">
+                {t.hero.name}
+              </h2>
 
+              <p className="mt-3 text-sm leading-relaxed text-muted">
+                {t.hero.description}
+              </p>
+            </div>
+
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              className="glass mt-8 inline-flex items-center gap-3 rounded-full px-6 py-4 text-sm"
+            >
+              {t.hero.cta}
+              <ArrowUpRight size={16} />
+            </motion.button>
+          </motion.div>
+        </AnimatePresence>
       </section>
     </main>
   );

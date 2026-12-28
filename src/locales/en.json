@@ -1,0 +1,30 @@
+{
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "about": "About",
+    "contact": "Contact"
+  },
+  "hero": {
+    "eyebrow": "Design & Development — Portfolio",
+    "titleFirst": "Beyond",
+    "titleSecond": "the code.",
+    "name": "Minn Oak Soe Paing",
+    "description": "Creative developer exploring the intersection of design, technology and human experience.",
+    "availability": "Available for opportunities",
+    "cta": "Explore my work",
+    "scroll": "Scroll to explore"
+  },
+  "work": {
+    "eyebrow": "Selected Work",
+    "title": "Things I've built."
+  },
+  "about": {
+    "eyebrow": "Behind the code",
+    "title": "More than just code."
+  },
+  "contact": {
+    "eyebrow": "Get in touch",
+    "title": "Let's create something great."
+  }
+}
