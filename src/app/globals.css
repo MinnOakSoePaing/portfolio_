@@ -1,14 +1,177 @@
+
 @import "tailwindcss";
 
+/* ========================================
+   01. COLOR PALETTE
+======================================== */
+
+:root {
+  --olive-ivory: #f5f3e9;
+  --ivory-cream: #e9e4cf;
+  --soft-sage: #cad8c5;
+  --muted-gold: #c3af83;
+  --olive-sage: #7e8f6a;
+  --classic-olive: #607742;
+  --deep-forest: #3e4d2a;
+  --midnight-forest: #171e13;
+
+  /* Light theme */
+  --background: var(--olive-ivory);
+  --foreground: var(--deep-forest);
+  --surface: var(--ivory-cream);
+  --muted: #60704d;
+  --accent: var(--classic-olive);
+  --border: rgba(62, 77, 42, 0.18);
+
+  --glass: rgba(255, 255, 255, 0.45);
+  --glass-border: rgba(255, 255, 255, 0.65);
+
+  color-scheme: light;
+}
+
+/* ========================================
+   02. DARK THEME
+======================================== */
+
+.dark {
+  --background: var(--midnight-forest);
+  --foreground: var(--ivory-cream);
+  --surface: #293521;
+  --muted: var(--soft-sage);
+  --accent: var(--olive-sage);
+  --border: rgba(126, 143, 106, 0.25);
+
+  --glass: rgba(202, 216, 197, 0.06);
+  --glass-border: rgba(202, 216, 197, 0.18);
+
+  color-scheme: dark;
+}
+
+/* ========================================
+   03. TAILWIND DESIGN TOKENS
+======================================== */
+
 @theme inline {
-  --font-sans: var(--font-montserrat), var(--font-myanmar), sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+
+  --color-ivory: var(--olive-ivory);
+  --color-cream: var(--ivory-cream);
+  --color-sage: var(--soft-sage);
+  --color-gold: var(--muted-gold);
+  --color-olive: var(--classic-olive);
+  --color-forest: var(--deep-forest);
+  --color-midnight: var(--midnight-forest);
+
+  --font-sans: var(--font-montserrat),
+    var(--font-myanmar), sans-serif;
+
+  --font-display: var(--font-cormorant),
+    var(--font-myanmar), serif;
+
   --font-mm: var(--font-myanmar), sans-serif;
 }
 
-body {
-  font-family: var(--font-montserrat), var(--font-myanmar), sans-serif;
+/* ========================================
+   04. GLOBAL STYLES
+======================================== */
+
+html {
+  scroll-padding-top: 100px;
 }
 
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-montserrat),
+    var(--font-myanmar), sans-serif;
+
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
+}
+
+::selection {
+  background: var(--classic-olive);
+  color: var(--olive-ivory);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 5px;
+}
+
+/* ========================================
+   05. MYANMAR TYPOGRAPHY
+======================================== */
+
 :lang(my) {
-  font-family: var(--font-myanmar), var(--font-montserrat), sans-serif;
+  font-family: var(--font-myanmar),
+    var(--font-montserrat), sans-serif;
+  line-height: 1.8;
+}
+
+:lang(my) .font-display {
+  font-family: var(--font-myanmar), sans-serif;
+  letter-spacing: normal;
+}
+
+/* ========================================
+   06. LIQUID GLASS
+======================================== */
+
+.glass {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter:
+    blur(20px) saturate(150%);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+/* ========================================
+   07. RESPONSIVE CONTAINER
+======================================== */
+
+.section-container {
+  width: 100%;
+  max-width: 1600px;
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 96px);
+}
+
+/* ========================================
+   08. ACCESSIBILITY
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -1,4 +1,10 @@
-import { Montserrat, Noto_Sans_Myanmar } from "next/font/google";
+
+import {
+  Montserrat,
+  Cormorant_Garamond,
+  Noto_Sans_Myanmar,
+} from "next/font/google";
+
 import "./globals.css";
 
 const montserrat = Montserrat({
@@ -7,7 +13,15 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const notoSansMyanmar = Noto_Sans_Myanmar({
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+const myanmar = Noto_Sans_Myanmar({
   variable: "--font-myanmar",
   subsets: ["myanmar"],
   weight: ["400", "500", "600", "700"],
@@ -15,15 +29,21 @@ const notoSansMyanmar = Noto_Sans_Myanmar({
 });
 
 export const metadata = {
-  title: "Minn Oak Soe Paing | Portfolio",
-  description: "Personal portfolio of Minn Oak Soe Paing.",
+  title: "Minn Oak Soe Paing — Portfolio",
+  description:
+    "Creative developer exploring the intersection of design, technology and human experience.",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${notoSansMyanmar.variable} antialiased`}
+        className={`
+          ${montserrat.variable}
+          ${cormorant.variable}
+          ${myanmar.variable}
+          antialiased
+        `}
       >
         {children}
       </body>
