@@ -78,7 +78,10 @@
 ======================================== */
 
 html {
-  scroll-padding-top: 100px;
+  --nav-offset: 100px;
+
+  scroll-padding-top: var(--nav-offset);
+  scroll-behavior: smooth;
 }
 
 body {
@@ -248,3 +251,207 @@ img {
 .dark .mobile-nav-backdrop {
   background: rgba(0, 0, 0, 0.4);
 }
+
+
+/* ========================================
+   HERO SECTION
+======================================== */
+
+.hero-section {
+  background: #F5F3E9;
+  color: #3E4D2A;
+
+  transition:
+    background-color 0.5s ease,
+    color 0.5s ease;
+}
+
+.dark .hero-section {
+  background: #171E13;
+  color: #E9E4CF;
+}
+
+/* Ambient lighting */
+
+.hero-glow {
+  background: radial-gradient(
+    ellipse at 78% 45%,
+    rgba(126, 143, 106, 0.18),
+    transparent 48%
+  );
+}
+
+.dark .hero-glow {
+  background: radial-gradient(
+    ellipse at 78% 45%,
+    rgba(126, 143, 106, 0.13),
+    transparent 48%
+  );
+}
+
+/* Decorative orbital ring */
+
+.hero-orbit {
+  border: 1px dashed rgba(126, 143, 106, 0.35);
+}
+
+.dark .hero-orbit {
+  border-color: rgba(202, 216, 197, 0.15);
+}
+
+/* Arch-shaped profile photograph */
+
+.hero-portrait {
+  border-radius: 100px 100px 16px 16px;
+
+  border: 1px solid rgba(126, 143, 106, 0.5);
+
+  background: #CAD8C5;
+
+  box-shadow:
+    0 8px 24px rgba(62, 77, 42, 0.1);
+}
+
+.dark .hero-portrait {
+  background: #293521;
+
+  border-color: rgba(202, 216, 197, 0.3);
+}
+
+/* Liquid Glass hero button */
+
+.hero-cta {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.7),
+    rgba(255, 255, 255, 0.2)
+  );
+
+  border: 1px solid rgba(126, 143, 106, 0.3);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.8),
+    0 8px 24px rgba(62, 77, 42, 0.08);
+
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.dark .hero-cta {
+  background: linear-gradient(
+    145deg,
+    rgba(202, 216, 197, 0.12),
+    rgba(202, 216, 197, 0.03)
+  );
+
+  border-color: rgba(202, 216, 197, 0.4);
+
+  box-shadow:
+    inset 0 1px 2px rgba(255, 255, 255, 0.12),
+    0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Smooth section navigation */
+
+section[id] {
+  scroll-margin-top: 0;
+}
+
+/* Responsive ambient lighting */
+
+@media (max-width: 1023px) {
+  .hero-glow {
+    background: radial-gradient(
+      ellipse at 50% 75%,
+      rgba(126, 143, 106, 0.15),
+      transparent 50%
+    );
+  }
+
+  .dark .hero-glow {
+    background: radial-gradient(
+      ellipse at 50% 75%,
+      rgba(126, 143, 106, 0.12),
+      transparent 50%
+    );
+  }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-section {
+    transition: none;
+  }
+}
+
+
+/* ========================================
+   FLOATING NAVBAR — SCROLL LIQUID GLASS
+======================================== */
+
+/* .nav-scroll-glass {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    backdrop-filter 0.35s ease,
+    box-shadow 0.35s ease;
+} */
+
+/* Light mode */
+
+/* .nav-scroll-glass.is-scrolled {
+  background-color: rgba(245, 243, 233, 0.15);
+
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+
+  border-color: rgba(126, 143, 106, 0.25);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.2),
+    0 4px 16px rgba(62, 77, 42, 0.04);
+} */
+
+/* Dark mode */
+
+/* .dark .nav-scroll-glass.is-scrolled {
+  background-color: rgba(23, 30, 19, 0.15);
+
+  backdrop-filter: blur(8px) saturate(140%);
+  -webkit-backdrop-filter: blur(8px) saturate(140%);
+
+  border-color: rgba(202, 216, 197, 0.15);
+
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.08),
+    0 4px 16px rgba(0, 0, 0, 0.08);
+} */
+
+/* JUSTIN logo container */
+
+/* .nav-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 1px solid transparent;
+  border-radius: 9999px;
+
+  background-color: transparent;
+
+  padding: 14px 18px;
+} */
+
+/* Accessibility */
+
+/* @media (prefers-reduced-motion: reduce) {
+  .nav-scroll-glass {
+    transition: none;
+  }
+} */
+
