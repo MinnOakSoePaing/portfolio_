@@ -1,11 +1,10 @@
 
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, ArrowDown } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
-import ThemeToggle from "@/components/ui/ThemeToggle";
-import LanguageSwitcher from "@/components/ui/LanguageSwitcher";
+import Navbar from "@/components/layout/Navbar";
 import { useLanguage } from "@/providers/LanguageProvider";
 
 export default function Home() {
@@ -13,18 +12,13 @@ export default function Home() {
 
   return (
     <main className="min-h-svh bg-background text-foreground">
-      <header className="section-container flex flex-wrap items-center justify-between gap-4 py-6">
-        <span className="text-sm font-bold tracking-widest">
-          JUSTIN.
-        </span>
+      <Navbar />
 
-        <div className="flex items-center gap-3">
-          <LanguageSwitcher />
-          <ThemeToggle />
-        </div>
-      </header>
-
-      <section className="section-container flex  flex-col justify-center pt-12 py-16">
+      {/* Home */}
+      <section
+        id="home"
+        className="section-container flex min-h-svh flex-col justify-center pb-16 pt-28"
+      >
         <AnimatePresence mode="wait">
           <motion.div
             key={language}
@@ -45,8 +39,12 @@ export default function Home() {
               }`}
             >
               {t.hero.titleFirst}
+
               <br />
-              <span className={language === "en" ? "italic" : ""}>
+
+              <span
+                className={language === "en" ? "italic" : ""}
+              >
                 {t.hero.titleSecond}
               </span>
             </h1>
@@ -61,16 +59,64 @@ export default function Home() {
               </p>
             </div>
 
-            <motion.button
+            <motion.a
+              href="#work"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               className="glass mt-8 inline-flex items-center gap-3 rounded-full px-6 py-4 text-sm"
             >
               {t.hero.cta}
               <ArrowUpRight size={16} />
-            </motion.button>
+            </motion.a>
           </motion.div>
         </AnimatePresence>
+
+        <div className="mt-16 flex items-center gap-3 text-xs text-muted">
+          <ArrowDown size={16} />
+          {t.hero.scroll}
+        </div>
+      </section>
+
+      {/* Temporary Work section */}
+      <section
+        id="work"
+        className="section-container flex min-h-svh flex-col justify-center border-t border-border py-24"
+      >
+        <p className="mb-6 text-xs uppercase tracking-widest text-muted">
+          02 — {t.work.eyebrow}
+        </p>
+
+        <h2 className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-tight">
+          {t.work.title}
+        </h2>
+      </section>
+
+      {/* Temporary About section */}
+      <section
+        id="about"
+        className="section-container flex min-h-svh flex-col justify-center border-t border-border py-24"
+      >
+        <p className="mb-6 text-xs uppercase tracking-widest text-muted">
+          03 — {t.about.eyebrow}
+        </p>
+
+        <h2 className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-tight">
+          {t.about.title}
+        </h2>
+      </section>
+
+      {/* Temporary Contact section */}
+      <section
+        id="contact"
+        className="section-container flex min-h-svh flex-col justify-center border-t border-border py-24"
+      >
+        <p className="mb-6 text-xs uppercase tracking-widest text-muted">
+          04 — {t.contact.eyebrow}
+        </p>
+
+        <h2 className="font-display text-[clamp(2.5rem,7vw,7rem)] leading-tight">
+          {t.contact.title}
+        </h2>
       </section>
     </main>
   );
